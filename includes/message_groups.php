@@ -1,8 +1,4 @@
 <?php
-/**
- * Group chat helpers for the Messages page.
- * Direct messages stay in `messages`; group chats use their own tables.
- */
 
 require_once __DIR__ . '/messages.php';
 require_once __DIR__ . '/friends.php';
@@ -63,9 +59,6 @@ function chat_group_is_member(PDO $pdo, int $groupId, int $userId): bool {
     return (bool)$stmt->fetchColumn();
 }
 
-/**
- * Active members of a group chat, oldest first.
- */
 function chat_group_members(PDO $pdo, int $groupId): array {
     ensure_chat_groups_schema($pdo);
 
@@ -80,9 +73,7 @@ function chat_group_members(PDO $pdo, int $groupId): array {
     return $stmt->fetchAll();
 }
 
-/**
- * Group chats for the conversation sidebar, with last message and unread count.
- */
+
 function chat_group_get_chats(PDO $pdo, int $userId): array {
     ensure_chat_groups_schema($pdo);
 
@@ -121,10 +112,6 @@ function chat_group_get_chats(PDO $pdo, int $userId): array {
     return $rows;
 }
 
-/**
- * Creates a group where the creator picks friends as members.
- * Returns ['id' => int] or ['error' => string].
- */
 function chat_group_create(PDO $pdo, int $creatorId, string $name, array $memberIds): array {
     ensure_chat_groups_schema($pdo);
 

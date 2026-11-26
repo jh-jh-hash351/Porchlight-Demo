@@ -96,6 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <script src="js/theme.js"></script>
     <style>
         .auth-container {
+            width: calc(100% - 32px);
             max-width: 400px;
             margin: 80px auto;
             padding: 32px;
@@ -103,6 +104,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             border: 1px solid var(--border);
             border-radius: var(--radius-card);
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        @media (max-width: 480px) {
+            .auth-container {
+                margin: 64px auto 24px;
+                padding: 24px 18px;
+            }
         }
         .auth-header {
             text-align: center;
@@ -192,7 +199,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php if ($addAccount): ?>
                 <a href="settings.php" style="font-size: 13px; color: var(--text-muted);">Cancel and go back to settings</a>
             <?php else: ?>
-                Don't have an account? <a href="signup.php">Create one</a><br>
+                <div class="auth-footer-row">
+                    Don't have an account?
+                    <a href="signup.php" class="btn btn-ghost btn-square">Create one</a>
+                </div>
                 <a href="index.php" style="display: block; margin-top: 15px; font-size: 13px; color: var(--text-muted);">← Back to Home</a>
             <?php endif; ?>
         </div>

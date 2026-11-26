@@ -40,6 +40,9 @@ $nearbyHref = function (string $query) use ($savedArea): string {
 <body>
     <header class="topbar">
         <div class="topbar-inner">
+            <a href="javascript:history.back()" class="back-circle-btn" aria-label="Go back" title="Go back">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </a>
             <a class="brand" href="index.php" style="display: flex; align-items: center; gap: 10px;">
                 <img src="images/logo.png" alt="Porchlight Logo" style="height: 32px; width: auto; border-radius: 4px;">
                 <span>Porchlight</span>
@@ -48,7 +51,6 @@ $nearbyHref = function (string $query) use ($savedArea): string {
                 <?php if (!$user): ?>
                     <a href="login.php" class="btn btn-ghost btn-small">Sign In</a>
                 <?php endif; ?>
-                <a href="index.php" class="btn btn-ghost btn-small">Back to Feed</a>
                 <button class="icon-btn theme-toggle" aria-label="Toggle dark mode">
                     <span class="icon-sun"><?= icon('sun') ?></span>
                     <span class="icon-moon"><?= icon('moon') ?></span>

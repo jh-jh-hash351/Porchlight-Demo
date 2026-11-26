@@ -10,6 +10,34 @@ $user = $_SESSION['user'] ?? null;
 $userName = $user ? $user['username'] : 'Guest';
 $userInitials = $user ? $user['initials'] : '??';
 $unreadNotifications = $user ? count_unread_notifications($pdo, (int)$user['id']) : 0;
+
+// Get a few real users to suggest in "People to follow"
+$suggestedPeople = [];
+if ($user) {
+    try {
+        $meId = (int)$user['id'];
+        $stmt = $pdo->prepare("
+            SELECT u.id, u.username
+            FROM users u
+            WHERE u.id != ?
+              AND u.id NOT IN (SELECT following_id FROM follows WHERE follower_id = ?)
+            ORDER BY RAND()
+            LIMIT 4
+        ");
+        $stmt->execute([$meId, $meId]);
+        $suggestedPeople = $stmt->fetchAll();
+    } catch (PDOException $e) {
+        // follows table may not exist yet — fall back to any other users
+        try {
+            $meId = (int)$user['id'];
+            $stmt = $pdo->prepare("SELECT id, username FROM users WHERE id != ? ORDER BY RAND() LIMIT 4");
+            $stmt->execute([$meId]);
+            $suggestedPeople = $stmt->fetchAll();
+        } catch (PDOException $e2) {
+            $suggestedPeople = [];
+        }
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -28,7 +56,6 @@ $unreadNotifications = $user ? count_unread_notifications($pdo, (int)$user['id']
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="icon-btn nav-toggle" id="navToggle" href="news.php" aria-label="Open Patch Notes"><?= icon('menu') ?></a>
     <a class="brand" href="index.php" style="display: flex; align-items: center; gap: 10px;">
       <img src="images/logo.png" alt="Porchlight Logo" style="height: 32px; width: auto; border-radius: 4px;">
       <span>Porchlight</span>
@@ -84,6 +111,7 @@ $unreadNotifications = $user ? count_unread_notifications($pdo, (int)$user['id']
       <a class="nav-item" href="profile.php"><?= icon('user') ?><span>Profile</span></a>
       <a class="nav-item" href="settings.php"><?= icon('settings') ?><span>Settings</span></a>
       <a class="nav-item" href="booksave.php"><?= icon('bookmark') ?><span>Booksave</span></a>
+      <a class="nav-item" href="patches.php"><?= icon('menu') ?><span>Patches</span></a>
     </nav>
   </aside>
 
@@ -137,26 +165,23 @@ $unreadNotifications = $user ? count_unread_notifications($pdo, (int)$user['id']
     <div class="panel">
       <p class="panel-title">People to follow</p>
       <ul class="people-list">
-        <li>
-          <div class="avatar avatar-sm">CT</div>
-          <span>Cong TV <span style="color: #1da1f2; margin-left: 2px;">✓</span></span>
-          <button class="btn btn-ghost follow-btn" data-id="3" type="button">Follow</button>
-        </li>
-        <li>
-          <div class="avatar avatar-sm">MY</div>
-          <span>Mimiyuuuh <span style="color: #1da1f2; margin-left: 2px;">✓</span></span>
-          <button class="btn btn-ghost follow-btn" data-id="4" type="button">Follow</button>
-        </li>
-        <li>
-          <div class="avatar avatar-sm">IA</div>
-          <span>Ivana Alawi <span style="color: #1da1f2; margin-left: 2px;">✓</span></span>
-          <button class="btn btn-ghost follow-btn" data-id="5" type="button">Follow</button>
-        </li>
-        <li>
-          <div class="avatar avatar-sm">NG</div>
-          <span>Niana Guerrero <span style="color: #1da1f2; margin-left: 2px;">✓</span></span>
-          <button class="btn btn-ghost follow-btn" data-id="6" type="button">Follow</button>
-        </li>
+        <?php if ($user && !empty($suggestedPeople)): ?>
+          <?php foreach ($suggestedPeople as $person): ?>
+            <?php
+              $initials = strtoupper(substr($person['username'], 0, 1))
+                        . (strlen($person['username']) > 1 ? strtoupper(substr($person['username'], 1, 1)) : '');
+            ?>
+            <li>
+              <div class="avatar avatar-sm"><?= htmlspecialchars($initials) ?></div>
+              <span><?= htmlspecialchars($person['username']) ?></span>
+              <button class="btn btn-ghost follow-btn" data-id="<?= (int)$person['id'] ?>" type="button">Follow</button>
+            </li>
+          <?php endforeach; ?>
+        <?php else: ?>
+          <li style="color: var(--text-secondary); font-size: 13px; padding: 8px 0;">
+            <a href="login.php" style="color: var(--accent);">Sign in</a> to see people to follow.
+          </li>
+        <?php endif; ?>
       </ul>
     </div>
   </aside>

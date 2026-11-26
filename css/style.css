@@ -43,6 +43,11 @@
 html, body {
   margin: 0;
   padding: 0;
+  overflow-x: clip;
+}
+
+img, video, iframe {
+  max-width: 100%;
 }
 
 body {
@@ -194,6 +199,23 @@ p { margin: 0; }
 .btn-ghost.is-following {
   border-color: var(--positive);
   color: var(--positive);
+}
+
+.btn-square {
+  border-radius: 4px;
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+.auth-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 :focus-visible {
@@ -396,6 +418,8 @@ p { margin: 0; }
 .post-content {
   line-height: 1.65;
   max-width: 62ch;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .post-media {
@@ -417,6 +441,7 @@ p { margin: 0; }
 .post-actions {
   margin-top: 12px;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   border-top: 1px solid var(--border);
   padding-top: 10px;
@@ -456,7 +481,12 @@ p { margin: 0; }
 }
 
 .comment-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-.comment-list li { font-size: 14px; line-height: 1.5; }
+.comment-list li {
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 .comment-list strong { font-weight: 500; margin-right: 4px; }
 
 .comment-form { display: flex; gap: 8px; }
@@ -530,53 +560,129 @@ p { margin: 0; }
 
 @media (max-width: 1024px) {
   .sidebar-right { display: none; }
+  .sidebar-left { width: 185px; }
+  .layout { gap: 18px; padding: 20px 16px 52px; }
+  .topbar-inner { padding: 0 16px; gap: 12px; }
+  .search { max-width: 320px; }
 }
 
 @media (max-width: 768px) {
-  .nav-toggle { display: inline-flex; }
-
+  /* Bottom navigation bar for tablet portrait & phone */
   .sidebar-left {
     position: fixed;
-    top: 0;
+    top: auto;
+    bottom: 0;
     left: 0;
-    height: 100%;
-    width: 240px;
+    right: 0;
+    width: 100%;
+    height: auto;
     background: var(--surface);
-    border-right: 1px solid var(--border);
-    padding: 84px 16px 16px;
-    transform: translateX(-100%);
-    transition: transform 0.2s ease;
-    z-index: 30;
+    border-top: 1px solid var(--border);
+    border-right: none;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    transform: none;
+    z-index: 35;
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
   }
 
-  .sidebar-left.is-open { transform: translateX(0); }
+  .sidebar-left .nav {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar-left .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar-left .nav-item {
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 10px;
+    font-size: 11px;
+    line-height: 1.2;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    flex: 0 0 auto;
+    min-width: 62px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .sidebar-left .nav-item.is-active {
+    border-left-color: transparent;
+    border-bottom-color: var(--accent);
+  }
+
+  .layout {
+    padding: 16px 14px 88px;
+  }
 
   .search { max-width: none; }
   .brand { font-size: 19px; }
 }
 
-@media (max-width: 520px) {
-  .topbar-inner { gap: 10px; padding: 0 14px; }
-  .layout { padding: 16px 14px 40px; }
-  .search { display: none; }
-  .topbar-actions { gap: 4px; justify-content: center; }
-  .topbar-actions .btn { padding: 0 8px; font-size: 12px; }
+@media (max-width: 560px) {
+  .topbar {
+    height: auto;
+    min-height: var(--topbar-height);
+  }
+  .topbar-inner {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 8px 10px;
+    min-height: var(--topbar-height);
+  }
+  .search {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: none;
+    height: 36px;
+  }
+  .topbar-actions {
+    flex-wrap: nowrap;
+    gap: 4px;
+    justify-content: flex-end;
+  }
+  .topbar-actions .btn {
+    padding: 0 10px;
+    font-size: 12px;
+    height: 32px;
+  }
+  .back-circle-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .layout {
+    padding: 14px 12px 88px;
+    gap: 14px;
+  }
 }
 
 @media (max-width: 480px) {
   .composer {
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
+    padding: 12px;
+  }
+  .composer > .avatar {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 0;
   }
   .composer-body {
     width: 100%;
   }
   .composer-actions {
-    justify-content: center;
+    justify-content: space-between;
     width: 100%;
   }
-  .avatar {
-    margin-bottom: 8px;
+  .post {
+    padding: 14px 12px;
   }
 }
 
@@ -661,7 +767,7 @@ p { margin: 0; }
 .policy-options { display: flex; gap: 10px; flex-wrap: wrap; }
 .policy-option {
   flex: 1;
-  min-width: 230px;
+  min-width: min(230px, 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: var(--surface-muted);
@@ -1348,3 +1454,50 @@ p { margin: 0; }
   .notifications-title { font-size: 28px; }
   .notification-item { padding: 12px; }
 }
+
+/* =============================================
+   BACK CIRCLE BUTTON (global)
+   ============================================= */
+.back-circle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  border: 2px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.12s;
+  flex-shrink: 0;
+}
+
+.back-circle-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transform: scale(1.07);
+}
+
+.back-circle-btn .icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Floating back button for pages without a topbar (profile, settings) */
+.back-float {
+  position: fixed;
+  top: 16px;
+  right: 70px;   /* sits left of the floating theme-toggle */
+  z-index: 110;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
+
+@media (max-width: 520px) {
+  .back-float { right: 64px; top: 12px; }
+}
+
+/* Keep nav-toggle always hidden (hamburger removed) */
+.nav-toggle { display: none !important; }

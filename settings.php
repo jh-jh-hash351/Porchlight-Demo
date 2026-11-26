@@ -142,12 +142,25 @@ if (isset($accounts[$currentId])) {
     <script src="js/theme.js"></script>
     <style>
         .settings-card {
+            width: 100%;
             max-width: 600px;
-            margin: 40px auto;
+            margin: 24px auto;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-card);
             padding: 32px;
+        }
+        @media (max-width: 520px) {
+            .settings-card {
+                margin: 8px auto;
+                padding: 20px 16px;
+            }
+            .account-row {
+                flex-wrap: wrap;
+            }
+            .account-actions {
+                margin-left: auto;
+            }
         }
         .settings-title {
             font-family: var(--font-serif);
@@ -314,6 +327,8 @@ if (isset($accounts[$currentId])) {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
             margin-top: 32px;
         }
         .settings-group {
@@ -398,10 +413,23 @@ if (isset($accounts[$currentId])) {
     </style>
 </head>
 <body>
-    <button class="icon-btn theme-toggle theme-float" aria-label="Toggle dark mode">
-        <span class="icon-sun"><?= icon('sun') ?></span>
-        <span class="icon-moon"><?= icon('moon') ?></span>
-    </button>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="javascript:history.back()" class="back-circle-btn" aria-label="Go back" title="Go back">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </a>
+            <a class="brand" href="index.php" style="display: flex; align-items: center; gap: 10px;">
+                <img src="images/logo.png" alt="Porchlight Logo" style="height: 32px; width: auto; border-radius: 4px;">
+                <span>Porchlight</span>
+            </a>
+            <div class="topbar-actions" style="margin-left: auto;">
+                <button class="icon-btn theme-toggle" aria-label="Toggle dark mode">
+                    <span class="icon-sun"><?= icon('sun') ?></span>
+                    <span class="icon-moon"><?= icon('moon') ?></span>
+                </button>
+            </div>
+        </div>
+    </header>
     <div class="layout" style="justify-content: center;">
         <div class="settings-card">
             <h1 class="settings-title">Account Settings</h1>

@@ -1,9 +1,4 @@
 <?php
-/**
- * Saved-account helpers for the Instagram-style "Switch accounts" flow.
- * Accounts are kept in the session; switching is only allowed to accounts
- * the visitor has already signed into during this session.
- */
 
 function accounts_list(): array {
     return (isset($_SESSION['accounts']) && is_array($_SESSION['accounts'])) ? $_SESSION['accounts'] : [];

@@ -1,8 +1,4 @@
 <?php
-/**
- * Friend request helpers.
- * One row per pair of users, stored canonically (user_low < user_high).
- */
 
 function ensure_friends_schema(PDO $pdo): void {
     static $ensured = false;

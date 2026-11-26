@@ -51,12 +51,14 @@ $savedPosts = $user ? get_saved_posts($pdo, (int)$user['id']) : [];
 <body data-booksave="true" data-authenticated="<?= $user ? 'true' : 'false' ?>">
     <header class="topbar">
         <div class="topbar-inner">
+            <a href="javascript:history.back()" class="back-circle-btn" aria-label="Go back" title="Go back">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </a>
             <a class="brand" href="index.php" style="display: flex; align-items: center; gap: 10px;">
                 <img src="images/logo.png" alt="Porchlight Logo" style="height: 32px; width: auto; border-radius: 4px;">
                 <span>Porchlight</span>
             </a>
             <div class="topbar-actions" style="margin-left: auto;">
-                <a href="index.php" class="btn btn-ghost" style="height: 32px; font-size: 13px;">Back to Feed</a>
                 <button class="icon-btn theme-toggle" aria-label="Toggle dark mode">
                     <span class="icon-sun"><?= icon('sun') ?></span>
                     <span class="icon-moon"><?= icon('moon') ?></span>

@@ -3,11 +3,23 @@
  * Database connection helper - Configured for MySQL (phpMyAdmin)
  */
 
-// Database configuration
-$host = 'localhost';
-$db   = 'porchlight_db';
-$user = 'root';
-$pass = '';
+// Database configuration (auto-switch between local XAMPP and InfinityFree)
+$httpHost = $_SERVER['HTTP_HOST'] ?? '';
+$isLocal = PHP_SAPI === 'cli'
+    || $httpHost === ''
+    || preg_match('/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i', $httpHost) === 1;
+
+if ($isLocal) {
+    $host = 'localhost';
+    $db   = 'porchlight_db';
+    $user = 'root';
+    $pass = '';
+} else {
+    $host = 'sql307.infinityfree.com';
+    $db   = 'if0_43534626_porchlight';
+    $user = 'if0_43534626';
+    $pass = 'fDDT6DnR8vnmJw';
+}
 $charset = 'utf8mb4';
 
 // Secure Session Configuration
